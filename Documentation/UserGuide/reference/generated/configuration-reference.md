@@ -134,7 +134,7 @@ Lifecycle SQL is useful for connection-local setup such as initial virtual table
 Use `--session-init-sql` / `--session-init-file`, `--before-query-sql` / `--before-query-file`, `--after-query-sql` / `--after-query-file`, and `--session-cleanup-sql` / `--session-cleanup-file`. Options are repeatable and retain command-line/configuration order. Named values supplied with `--param` are bound in hooks as SQLite parameters. Hook commands run outside the per-query hook pipeline, so they cannot recurse. A failing hook fails the affected query/session; cleanup is still followed by deterministic connection disposal. Query-scoped and background connections receive the same initialization, per-query, and cleanup ordering.
 
 ```text
---session-init-sql="CREATE VIRTUAL TABLE startup_events USING ParsingModule('System','-i:EVT');"
+--session-init-sql="CREATE VIRTUAL TABLE startup_events USING input('System','-i:EVT');"
 --before-query-sql="INSERT INTO audit(phase) VALUES('before');"
 --after-query-sql="INSERT INTO audit(phase) VALUES('after');"
 ```

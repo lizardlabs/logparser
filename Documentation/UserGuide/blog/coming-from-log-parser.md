@@ -13,11 +13,11 @@ The core mental model is intentionally recognizable:
 3. filter, group, sort, join, and aggregate with SQL;
 4. display the result or write it in another format.
 
-For example, a Microsoft Log Parser user might recognize the purpose of an event-log query such as “count recent errors by source.” In ULP, the equivalent uses a ParsingModule virtual table and SQLite SQL:
+For example, a Microsoft Log Parser user might recognize the purpose of an event-log query such as “count recent errors by source.” In ULP, the equivalent uses an input virtual table and SQLite SQL:
 
 ```sql
 CREATE VIRTUAL TABLE events
-USING ParsingModule('System', '-i:EVT');
+USING input('System', '-i:EVT');
 
 SELECT SourceName,
        COUNT(*) AS ErrorCount
@@ -42,7 +42,7 @@ ULP uses SQLite rather than the Microsoft Log Parser SQL dialect. That brings SQ
 
 Other important differences include:
 
-- input providers are exposed through `ParsingModule` virtual tables;
+- input providers are exposed through `input` virtual tables;
 - streaming inputs may need materialization before a plan rescans them;
 - output destination and output format are separate choices;
 - named parameters are bound by SQLite rather than replaced as strings;

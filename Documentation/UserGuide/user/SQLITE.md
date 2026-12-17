@@ -1,9 +1,9 @@
 # SQLite basics in ULP
 
-ULP exposes log and file providers as SQLite tables through `ParsingModule`. Most queries use standard SQLite SQL. Always inspect a provider's real schema because columns differ by provider and configuration:
+ULP exposes log and file providers as SQLite tables through `input`. Most queries use standard SQLite SQL. Always inspect a provider's real schema because columns differ by provider and configuration:
 
 ```sql
-CREATE VIRTUAL TABLE System USING ParsingModule('System', '-i:EVT');
+CREATE VIRTUAL TABLE System USING input('System', '-i:EVT');
 PRAGMA table_info(System);
 ```
 
@@ -243,7 +243,7 @@ Run `ulp --list-functions` or use the connection diagnostics to see the function
 Most compatible scalar expressions can be kept unchanged. Replace the Log Parser input clause with a ULP virtual table, then query that table with SQLite syntax:
 
 ```sql
-CREATE VIRTUAL TABLE Events USING ParsingModule('System', '-i:EVT');
+CREATE VIRTUAL TABLE Events USING input('System', '-i:EVT');
 
 SELECT TO_UPPERCASE(ProviderName) AS Provider,
        COUNT(*) AS EventCount
@@ -269,7 +269,7 @@ SELECT * FROM System
 WHERE EventTypeName = 'Error';
 ```
 
-For a stable copy—especially when a ParsingModule source is forward-only—materialize it:
+For a stable copy—especially when an input source is forward-only—materialize it:
 
 ```sql
 CREATE TEMP TABLE SystemSnapshot AS SELECT * FROM System;

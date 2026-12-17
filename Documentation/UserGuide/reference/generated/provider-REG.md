@@ -18,7 +18,7 @@ This read-only provider returns one row per Windows Registry value. It follows t
 Use `HKCU\Environment`, `\HKLM\Software`, or another key under `HKCR`, `HKCU`, `HKLM`, `HKCC`, or `HKU`. Full hive names also work. Separate several keys with commas. `\\computer\HKLM\Software` reads a remote machine with your Windows credentials and permissions. A lone `\` requests all five roots and may be very expensive. URLs and file globs do not apply to REG.
 
 ```sql
-CREATE VIRTUAL TABLE registry_values USING ParsingModule('HKCU\Environment', '-i:REG -Recurse:0');
+CREATE VIRTUAL TABLE registry_values USING input('HKCU\Environment', '-i:REG -Recurse:0');
 SELECT Path, ValueName, ValueType, Value FROM registry_values;
 ```
 

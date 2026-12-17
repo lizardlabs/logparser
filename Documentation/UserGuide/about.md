@@ -82,7 +82,7 @@ An approved author biography, founding date, milestone timeline, and public rele
 ## Goals
 
 - Make heterogeneous records queryable with familiar SQL.
-- Preserve a strong SQLite + ParsingModule primary workflow.
+- Preserve a strong SQLite + input primary workflow.
 - Keep the normal CLI useful without forcing users into menus.
 - Provide guided interfaces for discovery and query construction.
 - Stream large inputs/outputs and support cancellation/checkpoints.

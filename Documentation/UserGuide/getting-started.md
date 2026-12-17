@@ -1,5 +1,7 @@
 # Getting Started
 
+See [SQL shortcuts and the input module](input-shortcuts.md).
+
 If you prefer to watch ULP work before entering any paths or SQL, run `ulp --tour`. The guided product tour boxes each explanation and previews bounded examples for generated data, file filtering and grouped size statistics, text filtering, output formats, multiple result sets, and optional Windows event previews and summaries. See [Take the product tour](tutorials.md#take-the-product-tour).
 
 Universal Log Parser (ULP) turns files, logs, Windows events, structured data, system information, and other record sources into tables that you can query with SQLite SQL. The same result can be reviewed in a terminal or user interface, saved in several formats, reused by automation, or exposed to an MCP client.
@@ -68,7 +70,7 @@ You do not need to be a database administrator. The guided menu and Query Builde
 ## Main Features
 
 - Query many record sources with SQLite SQL.
-- Stream input through `ParsingModule` virtual tables.
+- Stream input through `input` virtual tables.
 - Use saved SQL from a recursive Query library.
 - Build filters, sorting, grouping, joins, unions, and materialization statements interactively.
 - Display results in the terminal, TUI, or optional local web interface.
@@ -77,7 +79,7 @@ You do not need to be a database administrator. The guided menu and Query Builde
 - Bind named query parameters without SQL text replacement.
 - Read appended file/event data incrementally with checkpoints where supported.
 - Persist selected provider rows in an ordinary SQLite database with `ingest`.
-- Query other practical ADO.NET data sources while keeping SQLite and ParsingModule as the primary workflow.
+- Query other practical ADO.NET data sources while keeping SQLite and input as the primary workflow.
 - Run as an MCP server for compatible local tools.
 
 AI Chat is included as an **Experimental** release feature in the browser, guided menu, and SQL shell. It is disabled by default, requires explicit OpenAI-compatible provider configuration, may send schema and conversation data outside the computer, and always presents SQL for review before execution.
@@ -272,7 +274,7 @@ You are responsible for having permission to process and transmit the selected d
 ## Where to Go Next
 
 - Use the [sample catalog](samples.md) for checked-in SQL and automation examples.
-- Read the [SQLite guide](sqlite-guide.md) for SQL basics, ParsingModule, functions, and database information.
+- Read the [SQLite guide](sqlite-guide.md) for SQL basics, input, functions, and database information.
 - Browse [input providers and output writers](inputs-and-outputs.md) to select a format and inspect generated properties.
 - Use the [ULP Reference](reference.md) for complete command and configuration options.
 - Use [incremental input and checkpoint files](inputs-and-outputs.md#incremental-input-and-checkpoints) for append-only logs and large event sources.
@@ -296,17 +298,17 @@ Familiar ideas include:
 Important differences include:
 
 - ULP uses SQLite syntax, typing, joins, common table expressions, JSON support, and window functions.
-- Providers are exposed through ParsingModule virtual tables.
+- Providers are exposed through input virtual tables.
 - Streaming sources may need to be materialized before a plan scans them repeatedly.
 - output destination and output format are separate options.
 - ULP supports named SQLite parameters instead of unsafe string replacement.
 - ULP adds a Query library, TUI, optional web interface, MCP server, multiple output pipelines, checkpoints, and direct search/analyze/ingest commands.
 
-A ParsingModule table can also be created explicitly in SQL:
+An input table can also be created explicitly in SQL:
 
 ```sql
 CREATE VIRTUAL TABLE logs
-USING ParsingModule('System', '-i:EVT');
+USING input('System', '-i:EVT');
 
 SELECT TimeCreated,
        EventTypeName,

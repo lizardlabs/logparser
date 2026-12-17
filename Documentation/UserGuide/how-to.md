@@ -384,7 +384,7 @@ Rare does not automatically mean suspicious. Compare against the correct time wi
 
 ### How to Join Two Streaming Sources
 
-Materialize forward-only ParsingModule sources before a plan scans them repeatedly:
+Materialize forward-only input sources before a plan scans them repeatedly:
 
 ```sql
 CREATE TEMP TABLE employees_data AS SELECT * FROM employees_stream;
@@ -397,7 +397,7 @@ JOIN departments_data AS d
   ON CAST(e.department_id AS INTEGER) = CAST(d.department_id AS INTEGER);
 ```
 
-The checked-in `samples/parsingmodule/05-csv-join-and-window.sql` demonstrates the complete setup and a window ranking.
+The checked-in `samples/input/05-csv-join-and-window.sql` demonstrates the complete setup and a window ranking.
 
 ### How to Summarize Text Without SQL
 
@@ -709,7 +709,7 @@ ULP starts the executable directly and does not pass it through an implicit comm
 - [Getting Started](getting-started.md)
 - [ULP Tutorials](tutorials.md)
 - [ULP Reference](reference.md)
-- [SQLite and ParsingModule](sqlite-guide.md)
+- [SQLite and input](sqlite-guide.md)
 - [Input providers and writers](inputs-and-outputs.md)
 - [Configuration](reference.md#configuration)
 - [Automation and lifecycle options](reference.md#automation-and-lifecycle-options)

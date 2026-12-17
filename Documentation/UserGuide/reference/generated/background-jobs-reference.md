@@ -14,13 +14,13 @@ Each job captures its SQL, bound parameters, source definitions, connection stri
 
 ## Concurrency and SQLite
 
-The default limit is two concurrent jobs and can be changed under **Options > Change runtime settings** or with `--max-background-jobs`. Excess work remains Queued. Each job uses an isolated SQLite session and recreates the configured ParsingModule virtual tables. Temporary tables or views created only in the foreground session are therefore not available to a background job.
+The default limit is two concurrent jobs and can be changed under **Options > Change runtime settings** or with `--max-background-jobs`. Excess work remains Queued. Each job uses an isolated SQLite session and recreates the configured input virtual tables. Temporary tables or views created only in the foreground session are therefore not available to a background job.
 
 ## Cancellation, progress, and files
 
 Cancel propagates to `SQLiteCommand.Cancel`, row enumeration, formatters, and destination writing. Queued jobs cancel without starting. Cancellation is reported as Cancelled, not Failed. One-time background jobs cannot pause. A recurring schedule can pause: a running query finishes, then no new run begins until resume. Paused and waiting schedules occupy no background execution slot, and a schedule never overlaps itself.
 
-Job Manager reports rows processed, bytes written when available, queue/query/output durations, output paths, and concise failures. No percentage is shown because ordinary SQLite/ParsingModule queries do not expose a defensible total-row denominator.
+Job Manager reports rows processed, bytes written when available, queue/query/output durations, output paths, and concise failures. No percentage is shown because ordinary SQLite/input queries do not expose a defensible total-row denominator.
 
 File output is written to a temporary `.partial-*` sibling. The requested final filename is published only after successful completion. Failed and cancelled partial files are deleted. Active jobs reserve their normalized destination paths, so another job cannot write the same file concurrently; use a filename such as `events-{yyyy-MM-dd-HHmmss}-{JobId}-{RunNumber}.csv` for naturally unique scheduled exports. `{RunNumber}` starts at 1 for each schedule.
 

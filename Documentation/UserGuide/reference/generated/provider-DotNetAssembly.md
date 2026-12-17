@@ -20,8 +20,8 @@ The default `Assembly` view returns one summary row per file. Set `View` to `Ref
 Use local `.dll` or `.exe` paths and glob patterns. `Recurse` controls directory traversal. Extension is only a candidate filter: the provider also requires a valid PE structure, CLR header, and assembly metadata manifest.
 
 ```sql
-CREATE VIRTUAL TABLE assemblies USING ParsingModule('.\bin\*.dll', '-i:DotNetAssembly');
-CREATE VIRTUAL TABLE assembly_refs USING ParsingModule('.\bin\*.dll', '-i:DotNetAssembly -View:References');
+CREATE VIRTUAL TABLE assemblies USING input('.\bin\*.dll', '-i:DotNetAssembly');
+CREATE VIRTUAL TABLE assembly_refs USING input('.\bin\*.dll', '-i:DotNetAssembly -View:References');
 SELECT AssemblyName, AssemblyVersion, TargetFramework, Architecture, SHA256 FROM assemblies;
 SELECT ParentFile, AssemblyName, Version, PublicKeyToken FROM assembly_refs;
 ```
@@ -96,6 +96,6 @@ Fields can change with the input or selected options; configuration parameters b
 
 ## Related metadata views
 
-Each `View` has a stable schema. `References` exposes declared assembly dependencies; `Types` exposes kind, visibility, inheritance, and generic arity; `Methods` exposes decoded signatures and bounded body statistics; `PInvokes` exposes native imports; `Resources` exposes metadata and sizes without dumping contents; and `Attributes` exposes assembly-level custom attributes. Create a separate ParsingModule virtual table for each view you need, then join on `FilePath`/`ParentFile`.
+Each `View` has a stable schema. `References` exposes declared assembly dependencies; `Types` exposes kind, visibility, inheritance, and generic arity; `Methods` exposes decoded signatures and bounded body statistics; `PInvokes` exposes native imports; `Resources` exposes metadata and sizes without dumping contents; and `Attributes` exposes assembly-level custom attributes. Create a separate input virtual table for each view you need, then join on `FilePath`/`ParentFile`.
 
 Detailed IL instruction disassembly, strong-name validation, Authenticode certificate-chain validation, and external PDB/Source Link loading are not performed by this provider.

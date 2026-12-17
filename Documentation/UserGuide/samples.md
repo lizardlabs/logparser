@@ -5,6 +5,7 @@ This catalog connects the checked-in sample data, SQL scripts, Query library rec
 ## Contents
 
 - [Using the Sample Data](#using-the-sample-data)
+- [SQL shortcut examples](#sql-shortcut-examples)
 - [Basic Queries](#basic-queries)
 - [Filtering](#filtering)
 - [Sorting](#sorting)
@@ -39,7 +40,8 @@ The main sample areas are:
 | Location | Purpose |
 | --- | --- |
 | `samples/data` | Fictional CSV, TSV, JSON, YAML, TOON, logs, and source code |
-| `samples/parsingmodule` | Self-contained SQL that creates virtual tables |
+| `samples/input` | Self-contained SQL that creates virtual tables |
+| `samples/shortcuts` | Fixed-column SQL shortcut examples |
 | `samples/sql` | Ordered SQL over CLI-created `employees` and `departments` tables |
 | `samples/actions` | Harmless post-action context display |
 | `samples/templates` | Single and multi-file Scriban generation |
@@ -47,6 +49,19 @@ The main sample areas are:
 | `queries` | Recursive installed Query library with command-tagged recipes |
 
 Paths are relative to the current directory. If running the packaged application elsewhere, use absolute paths or copy the sample folder intact.
+
+## SQL shortcut examples
+
+These examples run on Windows builds with the [SQL shortcuts](input-shortcuts.md). Run them in the project directory.
+
+```powershell
+ulp --memory --query-file samples/shortcuts/01-running-total.sql
+ulp --memory --query-file samples/shortcuts/02-text-errors.sql
+ulp --memory --query-file samples/shortcuts/03-recent-events.sql
+```
+
+The event example requires permission to read the local Application and System logs. The SQL shortcuts return fixed columns. For provider-specific options or more columns, see the full examples under `samples/input`.
+
 
 ## Basic Queries
 
@@ -117,10 +132,10 @@ ulp -i CSV --from .\samples\data\employees.csv --table employees `
 
 ## Aggregation
 
-The self-contained ParsingModule sample creates the CSV table and summarizes it:
+The self-contained input sample creates the CSV table and summarizes it:
 
 ```powershell
-ulp --query-file .\samples\parsingmodule\04-csv-aggregation.sql
+ulp --query-file .\samples\input\04-csv-aggregation.sql
 ```
 
 Equivalent core query:
@@ -153,7 +168,7 @@ ulp -i TextLine --from .\samples\data\application.log --table lines `
 Use the checked-in script:
 
 ```powershell
-ulp --query-file .\samples\parsingmodule\03-textline-errors.sql
+ulp --query-file .\samples\input\03-textline-errors.sql
 ```
 
 ## Date and Time Analysis
@@ -231,7 +246,7 @@ The ordered SQL suite includes `samples/sql/60-json.sql`, which demonstrates SQL
 ### Regular-expression parsing
 
 ```powershell
-ulp --query-file .\samples\parsingmodule\08-regex.sql
+ulp --query-file .\samples\input\08-regex.sql
 ```
 
 The sample creates named `Date`, `Level`, and `Message` fields from fictional log lines.
@@ -239,8 +254,8 @@ The sample creates named `Date`, `Level`, and `Message` fields from fictional lo
 ### Windows Event Log
 
 ```powershell
-ulp --query-file .\samples\parsingmodule\01-evt-system.sql
-ulp --query-file .\samples\parsingmodule\02-evt-error-summary.sql
+ulp --query-file .\samples\input\01-evt-system.sql
+ulp --query-file .\samples\input\02-evt-error-summary.sql
 ```
 
 These examples depend on Windows Event Log access and actual local records. Results vary by machine and permissions.
@@ -250,7 +265,7 @@ These examples depend on Windows Event Log access and actual local records. Resu
 `samples/data/requests.tsv` contains HTTP-style request data:
 
 ```powershell
-ulp --query-file .\samples\parsingmodule\07-tsv-filter.sql
+ulp --query-file .\samples\input\07-tsv-filter.sql
 ```
 
 Or query it directly:
@@ -461,7 +476,7 @@ Generated SQL is displayed for review and is never executed automatically. See [
 ### Windows and joins
 
 ```powershell
-ulp --query-file .\samples\parsingmodule\05-csv-join-and-window.sql
+ulp --query-file .\samples\input\05-csv-join-and-window.sql
 ```
 
 ### Recursive CTE and calendar
@@ -524,7 +539,7 @@ Download the [runnable workflow tutorial bundle](assets/outputs/workflow-tutoria
 
 | Group | Checked-in examples |
 | --- | --- |
-| ParsingModule | EVT, TextLine, CSV, join/window, provider config, TSV, RegEx, Numbers |
+| input | EVT, TextLine, CSV, join/window, provider config, TSV, RegEx, Numbers |
 | SQL | Materialization, joins, aggregates, windows, recursive CTE/calendar, views, JSON, query plan |
 | Structured data | JSON, YAML, TOON |
 | Source code | C#, VB, Razor, HTML, JavaScript, TypeScript, Python, Java, Markdown |

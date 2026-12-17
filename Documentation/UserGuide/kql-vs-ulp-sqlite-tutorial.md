@@ -147,8 +147,8 @@ A KQL `join kind=inner (...) on Key` usually becomes `INNER JOIN ... ON ...`. KQ
 For real CSV inputs:
 
 ```sql
-CREATE VIRTUAL TABLE logins USING ParsingModule('logins.csv', '-i:CSV');
-CREATE VIRTUAL TABLE identities USING ParsingModule('identities.csv', '-i:CSV');
+CREATE VIRTUAL TABLE logins USING input('logins.csv', '-i:CSV');
+CREATE VIRTUAL TABLE identities USING input('identities.csv', '-i:CSV');
 SELECT l.Account, i.Department, COUNT(*) AS Events
 FROM logins AS l
 JOIN identities AS i ON i.Account = l.Account
@@ -162,7 +162,7 @@ This assumes those CSV headers exist and the identity table has the cardinality 
 Open the local Security log on a Windows account authorized to read it:
 
 ```sql
-CREATE VIRTUAL TABLE evt USING ParsingModule('Security', '-i:EVT');
+CREATE VIRTUAL TABLE evt USING input('Security', '-i:EVT');
 SELECT TimeCreated, EventId, MachineName, UserAccountName, Message, Strings
 FROM evt
 WHERE EventId = 4625

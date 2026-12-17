@@ -14,14 +14,14 @@ Usage:
   ulp analyze <path>                       Summarize text without SQLite
   ulp ingest <path> --parser CSV --db investigation.db --table records
   ulp db info investigation.db            Inspect or upgrade an analysis database
+  ulp profiles list                       Discover reusable parser profiles
+  ulp profiles show junit-tests           Inspect a profile before using it
   ulp ado --provider SqlServer --connection <string> --query <sql>
   ulp --tour                               Open the guided, read-only product tour
   ulp --tour=auto                          Run every tour chapter without prompts
   ulp --menu                               Open the guided interactive menu
   ulp --menu --advanced-menu               Open the complete advanced menu
   ulp --shell                              Open the SQL shell directly
-  ulp --web                               Start the HTTPS localhost web interface
-  ulp --web --web-http                    Explicitly use local unencrypted HTTP
   ulp -c.dir                               Run the tagged directory-listing recipe
   ulp -i EVT --table events --from System --query <sql> --output console --format JSON
 
@@ -62,40 +62,55 @@ Interactive menu:
   --no-pager                   Never prompt or page terminal output
 
 Help topics:
+
+  Start here and choose formats
   --help general               Concepts and common workflows
+  --help tour                  Product-tour chapters and unattended forms
+  --help examples              SQL and automation examples
+  --help formats               Grouped input and output format catalog
   --help providers             Data-provider discovery and reference usage
   --help writers               Result-writer discovery and reference usage
-  --help sqlite                SQLite and ParsingModule basics
+
+  Queries, output and automation
+  --help sqlite                SQLite and input basics
   --help query-builder         Guided query construction
-  --help mcp                   MCP server configuration
-  --help ai                    Experimental AI Chat, privacy, and review workflow
-  --help ado                   Direct ADO.NET provider queries
-  --help scriban               Templates and multi-file code generation
-  --help web                   Local web server, permissions, and HTTPS
-  --help jobs                  Background-job behavior and lifecycle
   --help output                Output formats and destinations
   --help configuration         Configuration and settings
-  --help examples              SQL and automation examples
-  --help tour                  Product-tour chapters and unattended forms
+  --help jobs                  Background-job behavior and lifecycle
+  --help alerts                Email, webhooks and monitoring workflows
+
+  Integrations
+  --help mcp                   MCP server configuration
+  --help ado                   Direct ADO.NET provider queries
+  --help scriban               Templates and multi-file code generation
+
+  Advanced help
   --help advanced              Automation and expert switches
   --help-providers / --help-writers / --help-sqlite / --help-checkpoints / --help-mcp / --help-ai
 
 Diagnostics and discovery:
-  --list-providers             Machine-friendly provider list
+  --providers / --list-providers  Provider catalog (--format JSON for full metadata)
+  --provider-name <text>       Filter provider names and aliases
+  --provider-group <id>        Filter by primary group (e.g. structured-data)
+  --provider-capability <id>   Filter by capability (e.g. streaming)
+  --provider-platform <os>    Filter by windows, linux, macos or any
+  --all-providers             Include unavailable providers in discovery
   --list-writers               Machine-friendly writer list
   --list-functions             List functions with compatibility status
   --list-tables                List tables and views in deterministic order
   --list-columns <table>       List columns in database declaration order
   --sqlite-info                Query version, databases, catalog, storage, and modules
   --mcp                        Run the stdio MCP server
-  --web                        Run the local/offline HTTPS browser interface (localhost:8088)
-  --web-http                   Explicitly use HTTP instead of the HTTPS default
   -h, --help, -?, --?          Show this help
 ```
 
 ## Advanced options
 
 ```text
+Optional providers (trusted code only):
+  --provider-manifest <json>   Register explicitly named assemblies lazily; repeat for multiple manifests
+                              Assembly paths are relative to the manifest; never load untrusted provider code
+
 Provider and writer properties:
   --input-options <text>       Raw provider properties for the current source block
   --input.<property> <value>   Canonical typed provider property
@@ -115,6 +130,23 @@ Queries and automation:
   --expect-scalar <value>      Exit 4 unless the first value matches
   --condition-query <sql> --require-condition
   --after <exe> --after-arg <value> --after-when <success|rows|empty|file|condition>
+  --after-cooldown <duration>  Minimum wait after a successful action (e.g. 5m)
+
+Native notifications:
+  --notify-email               Enable SMTP email
+  --smtp-host <host> --smtp-port 587 --smtp-security <StartTls|None>
+  --smtp-from <mailbox> --smtp-to <mailboxes> [--smtp-cc <mailboxes>]
+  --smtp-user <user> --smtp-password <secret-reference>
+  --smtp-pickup-dir <folder>    Write local .eml previews
+  --notify-webhook <HTTPS URL> [--webhook-token <secret-reference>]
+  --webhook-allow-http          Explicit HTTP opt-in
+  --notify-when <rows|empty|success|error|always|condition>
+  --notify-title <template> --notify-message <template>
+  --notify-message-file <file> --notify-attach <none|output|all>
+  --email-html --email-include-output
+  --notify-timeout <seconds> --notify-cooldown <duration>
+  --notify-max-attachment-mb 25
+  Use --email-* or --webhook-* for channel-specific template/trigger/attachment overrides.
   --session-init-sql <sql>     Run once after each SQLite connection opens
   --session-init-file <file>   Load session initialization SQL from a file
   --before-query-sql <sql>     Run before each user query
@@ -135,7 +167,10 @@ Queries and automation:
 
 Output and diagnostics:
   --also-pipeline FORMAT=FILE  Send the same result to another file pipeline; repeatable
-  --no-output-if-empty         Leave targets untouched when no rows are returned
+  --no-output-if-empty [ON|OFF] Create files only with data; default OFF (always create)
+  --geoip-database <file>      Local DB-IP/MaxMind .mmdb; installed country data by default
+  --geoip-cache-size <n>       Cached IP addresses, 0-10000 (default: 1000)
+  --global.<group>.<property> Typed Output, Diagnostics, Geolocation and Notifications settings
   --no-overwrite               Refuse to replace an existing output target
   --silent                     Suppress results and normal console status; errors remain
   --verbose, -v / --quiet      Diagnostic detail
@@ -165,37 +200,7 @@ Configuration:
   --overwrite-config           Explicitly replace a generated config file
   --no-env                     Ignore ULP_* environment settings
 
-Web server:
-  --web                        Start the optional self-hosted web frontend
-  --web-bind <host>            Listener host (default: localhost)
-  --web-port <port>            Listener port (default: 8088)
-  --web-http                   Explicitly use HTTP (not recommended; HTTPS is the default)
-  --web-https                  Explicitly use the default HTTPS-only listener
-  --web-certificate <pfx>      HTTPS certificate file containing a private key
-  --web-certificate-password   PFX password; prefer a secret reference
-  --web-certificate-thumbprint Certificate in CurrentUser/LocalMachine My store
-  --web-user <name>            Enable Basic authentication with --web-password
-  --web-password <secret>      Prefer @env:, @file:, or @wincred: secret references
-  --web-mode <mode>            full, query-runner, read-only, or no-source
-  --web-no-query-source        Never return saved SQL source to the browser
-  --web-no-adhoc               Disable arbitrary SQL requests
-  --web-no-edit                Disable Query library create/edit/delete
-  --web-no-shell               Disable the safe SQL/Query library web shell
-  --web-no-ai                  Disable the experimental AI Chat endpoint
-  --help-ai                    Experimental AI configuration, privacy, and chat help
-  --ai / --no-ai               Enable/disable shared experimental AI settings
-  --ai-base-url / --ai-model   Compatible endpoint and configured model name
-  --ai-key <reference>         Prefer @env:, @file:, or @wincred: secret references
-  --ai-timeout <seconds>       Request timeout (1-600, default 60)
-  --ai-header NAME=VALUE       Optional provider header; never saved by the menu
-  --web-ai                     Enable experimental OpenAI-compatible AI Chat
-  --web-ai-base-url <url>      Chat Completions-compatible API base URL
-  --web-ai-key <secret>        API key; prefer @env:, @file:, or @wincred:
-  --web-ai-model <name>        Model used to generate reviewable SQLite SQL
-  --web-ai-timeout <seconds>   AI request timeout (default: 60)
-  --web-max-rows <n>           Maximum rows returned per HTTP query (default: 5000)
-  --web-root <directory>       Override the packaged local web application
-  --web-allow-insecure-remote  Explicitly allow a non-loopback bind without auth
+  --help-ai                    Experimental AI chat unpublished status
 
 Other:
   --examples / --docs [dir] / --about / --version
@@ -221,7 +226,7 @@ The operation is bounded by `--max-line-length`, `--max-distinct-lines`, `--max-
 
 ## Multiple data providers
 
-Every `--input` starts a new source block. Its `--from`, `--table`, `--input-config`, and `--input-options` belong to that block. All blocks are created as `ParsingModule` virtual tables in one SQLite connection, so providers can be mixed and joined.
+Every `--input` starts a new source block. Its `--from`, `--table`, `--input-config`, and `--input-options` belong to that block. All blocks are created as `input` virtual tables in one SQLite connection, so providers can be mixed and joined.
 
 ```powershell
 ulp --input EVT --table events --from System `
@@ -283,7 +288,7 @@ Database mode and path are omitted from normal output. `--verbose` reports them 
 
 Standard output contains result data only. Concise errors, `--verbose` diagnostics, and the single-line JSON emitted by `--stats` go to standard error. Exit codes are stable: 0 success, 1 unexpected failure, 2 usage/configuration, 3 SQL/provider execution, 4 unmet result condition, 5 output failure, and 6 post-action failure.
 
-`--require-rows`, `--expect-scalar`, and `--condition-query ... --require-condition` turn query results into batch gates. `--output none` consumes results without rendering them. `--no-output-if-empty` stages textual output and leaves an existing target untouched when no rows are returned.
+`--require-rows`, `--expect-scalar`, and `--condition-query ... --require-condition` turn query results into batch gates. `--output none` consumes results without rendering them. `--no-output-if-empty` applies globally to every selected file output and leaves existing targets untouched when no rows are returned. Files are created for empty results by default. Use `--no-output-if-empty OFF` to override configured suppression.
 
 Post-actions use `--after` plus repeated `--after-arg` values. `--after-when` can be `success`, `rows`, `empty`, `file`, or `condition`. ULP starts the executable directly without an implicit shell and exports `ULP_ROWS`, `ULP_RESULT_SETS`, `ULP_FIRST_VALUE`, `ULP_OUTPUT_FILE`, and `ULP_CONDITION` to it.
 

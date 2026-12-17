@@ -162,7 +162,7 @@ Search for `job=77` next to see both the retry and the completion. `LIKE '%...%'
 
 For multiple files, change the source to `'.\logs\*.log,!*.old.log'` and set `--input.Recurse -1`. Exclusions belong in the source expression, not in SQL. Quote the entire expression so the shell does not interpret it. Use an explicit root to avoid an expensive drive-wide search.
 
-When you need fields such as date, level, and message repeatedly, use the bundled `samples/parsingmodule/08-regex.sql` recipe and inspect its expression before adapting it.
+When you need fields such as date, level, and message repeatedly, use the bundled `samples/input/08-regex.sql` recipe and inspect its expression before adapting it.
 
 **Try it:** return warning lines too, using `WHERE Text LIKE '%ERROR%' OR Text LIKE '%WARN%'`. See [wildcards and exclusions](how-to.md#how-to-use-wildcards).
 
@@ -202,15 +202,15 @@ This includes all eight employees. Add `WHERE active = 'true'` before `GROUP BY`
 The supplied script creates its input tables, copies the streaming inputs into reusable temporary tables, and runs the join and window calculation:
 
 ```powershell
-ulp --query-file samples/parsingmodule/05-csv-join-and-window.sql --format TextTable
+ulp --query-file samples/input/05-csv-join-and-window.sql --format TextTable
 ```
 
 For a smaller report, use this self-contained query:
 
 ```sql
-CREATE VIRTUAL TABLE employee_input USING ParsingModule(
+CREATE VIRTUAL TABLE employee_input USING input(
   'samples/data/employees.csv', '-i:CSV');
-CREATE VIRTUAL TABLE department_input USING ParsingModule(
+CREATE VIRTUAL TABLE department_input USING input(
   'samples/data/departments.csv', '-i:CSV');
 CREATE TEMP TABLE employees AS SELECT * FROM employee_input;
 CREATE TEMP TABLE departments AS SELECT * FROM department_input;
@@ -332,7 +332,7 @@ This reports `JAVA001` for the unclosed Java type and `PY001` for the Python dec
 For repeated repository analysis, save this as `code-snapshot.sql`, adjust the source, and choose a new output database:
 
 ```sql
-CREATE VIRTUAL TABLE code_input USING ParsingModule(
+CREATE VIRTUAL TABLE code_input USING input(
   'C:/Work/Example/src/*.cs', '-i:SourceCode -Recurse:-1');
 CREATE TABLE code_snapshot AS SELECT * FROM code_input;
 CREATE INDEX code_kind_name ON code_snapshot(Kind, Name);
@@ -377,7 +377,7 @@ The key distinction is:
 
 ```sql
 -- A virtual table reads external input; it is not the portable dataset.
-CREATE VIRTUAL TABLE temp.request_input USING ParsingModule(
+CREATE VIRTUAL TABLE temp.request_input USING input(
   'samples/tutorials/log-requests.csv', '-i:CSV');
 
 -- This copies the result into an ordinary persistent table.
@@ -417,7 +417,7 @@ ulp --no-config --no-env --database log-dashboard.sqlite `
 
 The count is `6`. The index `(route, timestamp_utc)` suits an equality filter on route followed by a time range; it is not equally useful for every possible filter. The optimizer may choose a scan for this tiny fixture even though the index exists. Inspect the plan on representative data rather than forcing an index or adding one to every column. Indexes consume space and slow writes; they mainly help repeated selective reads. The script runs `ANALYZE` after loading.
 
-Only ordinary tables/indexes are persistent. The stored percentile is a number, not a view that requires `PERCENTILE_CONT` in another application. This matters when another SQLite reader lacks ULP's functions. You can inspect `sqlite_master` to confirm that no persistent object references `ParsingModule`.
+Only ordinary tables/indexes are persistent. The stored percentile is a number, not a view that requires `PERCENTILE_CONT` in another application. This matters when another SQLite reader lacks ULP's functions. You can inspect `sqlite_master` to confirm that no persistent object references `input`.
 
 ### Create a safe handoff copy
 

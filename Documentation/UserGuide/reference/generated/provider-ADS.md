@@ -18,7 +18,7 @@ This provider follows Microsoft Log Parser 2.2's ADS input contract. Leave `ObjC
 Use the Microsoft ADS source syntax `[[provider:]//[username:password@]server]/path`; separate multiple paths with semicolons. `LDAP://server/CN=Users,DC=example,DC=com` is the usual Active Directory form. The documented compatibility defaults are provider `IIS`, server `localhost`, current Windows credentials, and recursive traversal. Prefer `-Username` plus a secret reference for credentials rather than embedding a password in the path.
 
 ```sql
-CREATE VIRTUAL TABLE directory_users USING ParsingModule(
+CREATE VIRTUAL TABLE directory_users USING input(
   'LDAP://dc01/CN=Users,DC=example,DC=com',
   '-i:ADS -ObjClass:user');
 SELECT name, title FROM directory_users WHERE title IS NOT NULL;

@@ -1,5 +1,7 @@
 # Universal Log Parser manual
 
+See [SQL shortcuts and the input module](input-shortcuts.md).
+
 Universal Log Parser (ULP) turns files, logs, system information, databases, and structured data into queryable tables. Use SQLite SQL to inspect the data, then display it in the terminal or write it to formats such as CSV, JSON, Excel, HTML, Markdown, YAML, TOON, SQL, and Scriban-generated text.
 
 Project home: [log-parser.com](https://log-parser.com)

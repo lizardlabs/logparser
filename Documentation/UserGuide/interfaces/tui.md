@@ -5,7 +5,7 @@ The TUI combines a SQL editor and table viewer in a terminal window. Start it di
 ```powershell
 ulp --tui
 ulp --tui --query "SELECT 42 AS answer"
-ulp --tui --query-file samples/parsingmodule/05-csv-join-and-window.sql
+ulp --tui --query-file samples/input/05-csv-join-and-window.sql
 ulp --tui --command dir --from samples/data
 ```
 

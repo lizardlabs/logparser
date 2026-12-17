@@ -18,7 +18,7 @@ This is a bounded, point-in-time local-machine snapshot, not a continuous perfor
 Use `*`, `.`, `local`, `localhost`, or `system` for every local process. To reduce access and sampling cost before SQLite runs, use a comma/semicolon-separated list of process IDs or executable names (the `.exe` suffix is optional). Missing PIDs and names produce no rows.
 
 ```sql
-CREATE VIRTUAL TABLE thread_snapshot USING ParsingModule('ulp', '-i:Threads -CpuSampleMilliseconds:250');
+CREATE VIRTUAL TABLE thread_snapshot USING input('ulp', '-i:Threads -CpuSampleMilliseconds:250');
 SELECT ProcessId, ThreadId, ThreadState, WaitReason, round(CpuPercent, 2) AS CpuPercent
 FROM thread_snapshot ORDER BY CpuPercent DESC;
 ```

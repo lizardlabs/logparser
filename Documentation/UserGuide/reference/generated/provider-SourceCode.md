@@ -28,7 +28,7 @@ Checkpoint state describes input positions, not SQL aggregate state. For example
 Use one or more `.cs`, `.vb`, `.razor`, `.cshtml`, `.html`, `.htm`, `.xhtml`, `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.tsx`, `.mts`, `.cts`, `.py`, `.java`, `.md`, `.markdown`, `.mdown`, `.mkd`, or `.mdx` paths or glob patterns. `Recurse` defaults to `-1`; generated files and common dependency/build directories are excluded unless explicitly enabled or removed from `ExcludedPathSegments`. Use `IncludedLanguages` (`CSharp`, `VisualBasic`, `Razor`, `Html`, `JavaScript`, `TypeScript`, `Python`, `Java`, or `Markdown`) to restrict the registered readers. `MaximumFiles`, `MaximumFileSizeBytes`, `MaximumRowsPerFile`, `FileNamePattern`, and `FileContainsText` bound or prefilter work before parsing.
 
 ```sql
-CREATE VIRTUAL TABLE code_rows USING ParsingModule('.\*',
+CREATE VIRTUAL TABLE code_rows USING input('.\*',
   '-i:SourceCode -Recurse:-1 -IncludeComments:OFF -IncludeDiagnostics:OFF');
 SELECT Kind, FullName, SourcePath, StartLine, EndLine
 FROM code_rows WHERE Name LIKE '%Parser%' ORDER BY SourcePath, StartLine;

@@ -1,6 +1,6 @@
-# ParsingModule SQL and automation samples
+# input SQL and automation samples
 
-The primary examples under `samples/parsingmodule` show the feature that makes ULP different from a generic SQLite shell: logs, event channels, CSV, text, URLs, and other providers become SQLite virtual tables.
+The primary examples under `samples/input` show the feature that makes ULP different from a generic SQLite shell: logs, event channels, CSV, text, URLs, and other providers become SQLite virtual tables.
 
 ## Installed Query library
 
@@ -23,7 +23,7 @@ File recipes keep byte columns for correct numeric sorting and add `HUMANIZE_BYT
 -- Initialize
 DROP TABLE IF EXISTS [logs];
 CREATE VIRTUAL TABLE [logs]
-USING ParsingModule('System', '-i:EVT');
+USING input('System', '-i:EVT');
 
 -- TABLE: Windows System Events
 SELECT * FROM [logs]
@@ -31,7 +31,7 @@ ORDER BY [TimeCreated] DESC
 LIMIT 1000;
 ```
 
-Run the checked-in form with `ulp --query-file samples\parsingmodule\01-evt-system.sql`.
+Run the checked-in form with `ulp --query-file samples\input\01-evt-system.sql`.
 
 ## Equivalent command-line table construction
 
@@ -50,7 +50,7 @@ An explicit `--query` or `--query-file` takes precedence when full SQL is needed
 
 ```sql
 CREATE VIRTUAL TABLE [employees]
-USING ParsingModule('samples\data\employees.csv', '-i:CSV');
+USING input('samples\data\employees.csv', '-i:CSV');
 
 SELECT CAST([department_id] AS INTEGER) AS [DepartmentId],
        COUNT(*) AS [Employees],
@@ -61,14 +61,14 @@ GROUP BY CAST([department_id] AS INTEGER);
 
 ## Join and window over parser sources
 
-ParsingModule tables are forward-only streams. For joins, repeated scans, and window plans, materialize each stream into a connection-local `TEMP` table first. `samples\parsingmodule\05-csv-join-and-window.sql` demonstrates two modules, temporary materialization, a join, and `DENSE_RANK()`.
+input tables are forward-only streams. For joins, repeated scans, and window plans, materialize each stream into a connection-local `TEMP` table first. `samples\input\05-csv-join-and-window.sql` demonstrates two modules, temporary materialization, a join, and `DENSE_RANK()`.
 
 ```powershell
-ulp --query-file samples\parsingmodule\05-csv-join-and-window.sql `
+ulp --query-file samples\input\05-csv-join-and-window.sql `
     --output console --format Terminal --verbose
 ```
 
-The additional `samples/sql` recipes perform aggregates, recursive CTEs, JSON, views, query plans, ranking, and running totals over tables that the CLI created with ParsingModule.
+The additional `samples/sql` recipes perform aggregates, recursive CTEs, JSON, views, query plans, ranking, and running totals over tables that the CLI created with input.
 
 ## Text, TSV, regular-expression, and generated-number sources
 
@@ -83,7 +83,7 @@ The checked-in samples are concise, executable starting points:
 
 ```sql
 CREATE VIRTUAL TABLE numbers
-USING ParsingModule('', '-i:Numbers -From:1 -To:100');
+USING input('', '-i:Numbers -From:1 -To:100');
 SELECT Number, Hex FROM numbers WHERE IsEven = 1 LIMIT 20;
 ```
 

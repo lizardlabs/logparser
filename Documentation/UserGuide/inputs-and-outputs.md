@@ -1,5 +1,7 @@
 # Input and Output Formats
 
+See [SQL shortcuts and the input module](input-shortcuts.md).
+
 ULP separates three decisions:
 
 1. an **input provider** reads a source and exposes records as table rows;
@@ -60,7 +62,7 @@ ulp --list-providers
 ulp --help-provider CSV
 ```
 
-Provider defaults are loaded from `config/defaults.input.<TYPE>.config` unless `--use-factory-defaults` disables configuration autoloading. Generated ParsingModule SQL does not embed the config-file path.
+Provider defaults are loaded from `config/defaults.input.<TYPE>.config` unless `--use-factory-defaults` disables configuration autoloading. Generated input SQL does not embed the config-file path.
 
 ## Choosing an Input Provider
 
@@ -467,7 +469,7 @@ Reads `.xlsx`, `.xlsm`, and `.xls` without requiring Microsoft Office or ACE/OLE
 
 ```sql
 CREATE VIRTUAL TABLE numbers
-USING ParsingModule('', '-i:Numbers -From:1 -To:100');
+USING input('', '-i:Numbers -From:1 -To:100');
 ```
 
 Useful for ranges, tests, joins, and window examples.
@@ -732,7 +734,7 @@ ulp --input RegEx --from application.log --table logs `
 
 This demonstrates the option path only: it does not enable multiline grouping or define a header expression. For a complete grouping setup, choose a record type, enable advanced record configuration, select the header's matching type and pattern, and decide whether to retain the header/footer lines. The RegEx input's auto-detection options can help suggest a start expression; review the suggestion against real records.
 
-In a ParsingModule options string, use the same path without `input.`: `-TextRecordConfiguration.RecordHeader.RegExConfiguration.CultureInvariant:True`. In an application `.config` file, use the `--input.` form shown above. An input-format defaults file instead uses format-local paths; do not paste application switches into a different configuration scope.
+In an input options string, use the same path without `input.`: `-TextRecordConfiguration.RecordHeader.RegExConfiguration.CultureInvariant:True`. In an application `.config` file, use the `--input.` form shown above. An input-format defaults file instead uses format-local paths; do not paste application switches into a different configuration scope.
 
 Reference navigation:
 

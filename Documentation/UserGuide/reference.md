@@ -165,10 +165,10 @@ Help topics include `general`, `providers`, `writers`, `sqlite`, `query-builder`
 | `--ai-base-url <url>` | Compatible Chat Completions API base; remote URLs require HTTPS |
 | `--ai-model <name>` | Model supported by the selected provider |
 | `--ai-key <reference>` | Prefer `@env:NAME`, `@file:PATH`, or `@wincred:TARGET` |
-| `--ai-timeout <seconds>` | Request timeout, 1–600 seconds; default 60 |
+| `--ai-timeout <seconds>` | Request timeout, 1ΓÇô600 seconds; default 60 |
 | `--help-ai` | Configuration, secret handling, privacy, and review workflow |
 
-Use the same switches in an explicit `.config` file, or configure **Options → AI settings** in the menu. Saved menu settings accept key references only, not literal keys. SQL shell commands are `.ai question`, `.ai-run`, `.ai-clear`, and `.ai-config`. AI remains opt-in and never executes a proposal automatically. See [AI configuration and safety](ai.md) before enabling a provider.
+Use the same switches in an explicit `.config` file, or configure **Options ΓåÆ AI settings** in the menu. Saved menu settings accept key references only, not literal keys. SQL shell commands are `.ai question`, `.ai-run`, `.ai-clear`, and `.ai-config`. AI remains opt-in and never executes a proposal automatically. See [AI configuration and safety](ai.md) before enabling a provider.
 
 For external agents, `ulp --mcp` exposes `CreateSession`, `ListSessions`, `CloseSession`, and `GetRuntimeInfo`. Initialization and the `ulp://runtime` resource advertise the exact CLI, Query library, and packaged-skill paths; `ulp://skills/{name}`, `ListAgentSkills`, and `GetAgentSkill` expose the relevant operating instructions. Pass `sessionId` on each stateful tool call for independent work. These sessions isolate SQLite state, not account/file permissions. See [MCP session guidance](ai.md#independent-agent-sessions).
 
@@ -275,13 +275,13 @@ The documented providers are:
 
 | Name | Aliases | Notes |
 | --- | --- | --- |
-| `SQLite` | `sqlite3` | Direct SQLite database access without creating `ParsingModule` tables |
+| `SQLite` | `sqlite3` | Direct SQLite database access without creating `input` tables |
 | `SqlServer` | `mssql`, `sql-server` | Microsoft SQL Server through the Windows/.NET Framework provider |
 | `OleDb` | `ole-db` | Uses an OLE DB provider already installed on the Windows computer |
 
 Use `--query`/`--sql` or `--query-file`, ordered `--param NAME=VALUE`, and the normal writer controls. `--also-output FORMAT=FILE` adds file pipelines. Scriban controls include `--template`, `--template-file`, `--template-files`, and `--template-dir`.
 
-ULP retains `GO` script splitting, `#name#` constants from `--define`, cancellation, multiple result sets, fan-out, statistics, and overwrite protection. Values passed with `--param` become native command parameters rather than SQL text. Provider SQL dialects still apply: SQLite-only compatibility functions and `ParsingModule` are not added to SQL Server or OleDb, and OleDb parameters may be positional even when a command uses names.
+ULP retains `GO` script splitting, `#name#` constants from `--define`, cancellation, multiple result sets, fan-out, statistics, and overwrite protection. Values passed with `--param` become native command parameters rather than SQL text. Provider SQL dialects still apply: SQLite-only compatibility functions and `input` are not added to SQL Server or OleDb, and OleDb parameters may be positional even when a command uses names.
 
 Connection strings may contain credentials. Prefer integrated authentication or secret references; ULP masks recognized values in errors and omits the connection string from normal results/statistics. ULP does not install a database server, an OLE DB driver, or a commercial connector. Verify drivers, authentication, network access, and provider SQL in the deployment environment. See the [generated ADO.NET reference](reference/generated/ado-net-reference.md).
 
@@ -353,13 +353,13 @@ ulp -i CSV --from .\events.csv --table events `
 
 Accepted property forms are `--param NAME=VALUE`, `--param.NAME <value>`, and `--p.NAME <value>`. SQL may use `@NAME`, `:NAME`, or `$NAME`. Parameter binding protects the value boundary; identifiers such as table or column names cannot be supplied as ordinary parameters.
 
-### ParsingModule
+### input
 
 ULP normally creates provider virtual tables for you. Manual SQL can use:
 
 ```sql
 CREATE VIRTUAL TABLE events
-USING ParsingModule('System', '-i:EVT -Direction:BACKWARD');
+USING input('System', '-i:EVT -Direction:BACKWARD');
 ```
 
 Provider default configuration is discovered outside this SQL. Generated table statements do not embed a local defaults-file path.
@@ -870,10 +870,6 @@ Typed namespaces accepted by application files and CLI include:
 | `ULP_BEFORE_QUERY_SQL` | `--before-query-sql` |
 | `ULP_AFTER_QUERY_SQL` | `--after-query-sql` |
 | `ULP_SESSION_CLEANUP_SQL` | `--session-cleanup-sql` |
-| `ULP_WEB_AI_BASE_URL` | `--web-ai-base-url` |
-| `ULP_WEB_AI_KEY` | `--web-ai-key` |
-| `ULP_WEB_AI_MODEL` | `--web-ai-model` |
-| `ULP_WEB_AI_TIMEOUT` | `--web-ai-timeout` |
 
 ### Boolean settings
 
@@ -898,9 +894,9 @@ $env:ULP_ARGS = '--require-rows --stats'
 
 An option's complete value may be:
 
-- `@env:NAME` — environment variable;
-- `@file:path` — secret file with final line endings removed;
-- `@wincred:target` — current user's Generic Windows credential.
+- `@env:NAME` ΓÇö environment variable;
+- `@file:path` ΓÇö secret file with final line endings removed;
+- `@wincred:target` ΓÇö current user's Generic Windows credential.
 
 ULP resolves references in memory and masks recognized secrets in displayed connection strings/errors. This does not make an arbitrary result column secret; avoid selecting credentials into output.
 
@@ -1193,9 +1189,9 @@ The [SQL Function Reference](functions.md) records the ULP/SQLite version and ge
 
 Machine-generated material belongs under [`docs/reference/generated`](reference/generated/README.md). The current function inventory is:
 
-- [`sqlite-functions.json`](reference/generated/sqlite-functions.json) — exact runtime signatures used to generate [SQL Function Reference](functions.md).
-- [`configuration-objects.json`](reference/generated/configuration-objects.json) — complete machine-readable application, Query Builder, preprocessing, and execution property/default catalog.
-- [`provider-catalog.json`](reference/generated/provider-catalog.json) and [`writer-catalog.json`](reference/generated/writer-catalog.json) — indexes for the generated input and output/formatting references.
+- [`sqlite-functions.json`](reference/generated/sqlite-functions.json) ΓÇö exact runtime signatures used to generate [SQL Function Reference](functions.md).
+- [`configuration-objects.json`](reference/generated/configuration-objects.json) ΓÇö complete machine-readable application, Query Builder, preprocessing, and execution property/default catalog.
+- [`provider-catalog.json`](reference/generated/provider-catalog.json) and [`writer-catalog.json`](reference/generated/writer-catalog.json) ΓÇö indexes for the generated input and output/formatting references.
 
 Each input and output/formatting overview links to its exhaustive parameter table and copyable defaults. General setting roots likewise have separate parameter and default snapshots. Nested settings link to their public configuration references. Every file in this directory is replaced by `ulp --docs`; do not hand-edit generated pages. See the [format guide](inputs-and-outputs.md#nested-text-and-record-settings) and [complete SQL function catalog](reference/generated/sqlite-functions.md).
 

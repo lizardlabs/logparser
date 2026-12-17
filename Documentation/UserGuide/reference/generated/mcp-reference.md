@@ -40,22 +40,22 @@ Sessions isolate SQLite state, **not permissions or users**. Every client has th
 
 - `ListDataProviders`: discover provider keys.
 - `GetRecordProviderHelp`: obtain generated provider/property help.
-- `CreateVirtualTable`: create or replace a ParsingModule virtual table; omitted names identify their provider, such as `tEvt1` or `tCsv1`.
+- `CreateVirtualTable`: create or replace an input virtual table; omitted names identify their provider, such as `tEvt1` or `tCsv1`.
 - `ListTables`: inspect the selected session's SQLite catalog.
 - `DescribeTable`: inspect columns before composing SQL.
 - `ExecuteQuery`: execute SQLite and return all result sets as JSON with metadata.
 - `ListSavedQueries`: discover recursive Query-library recipes, stable IDs, commands, descriptions, source properties, output defaults, and declared parameters.
 - `GetSavedQuery`: inspect one recipe's full metadata and authoritative SQL by ID, command, or unique title; connection-string secrets are masked in the response.
-- `LoadSavedQuery`: validate overrides and return the complete ParsingModule + query SQL and native SQLite bindings without executing it.
+- `LoadSavedQuery`: validate overrides and return the complete input + query SQL and native SQLite bindings without executing it.
 - `ExecuteSavedQuery`: repeat validation, create the declared source when needed, bind parameters natively, and return JSON results.
 - `ListResultWriters` and `GetResultWriterHelp`: discover reusable export formats and properties.
 - `ExportQuery`: render a query as JSON, XML, CSV, TSV, Markdown, HTML, YAML, SQL, Excel, or another supported writer; return it inline or save it to an explicit path.
-- `MaterializeTable`: copy a streaming ParsingModule table into a TEMP table before joins or window queries.
+- `MaterializeTable`: copy a streaming input table into a TEMP table before joins or window queries.
 - `DropTable`: remove a session table.
 - `ClearQueryHistory`: clear session history without changing data.
 - `ShowQueries`: review the session query history.
 
-For a reliable agent workflow: first look for a reusable recipe with `ListSavedQueries`. Inspect it with `GetSavedQuery`, call `LoadSavedQuery` with overrides, review `preparedSql` and `bindings`, and only then call `ExecuteSavedQuery` with the same arguments. For an ad-hoc workflow, discover a provider, read its help, create one or more virtual tables, list and describe the tables, then execute bounded queries with `LIMIT`. Materialize streaming sources before plans that rescan them. A file-backed `--database` keeps materialized SQLite tables between server runs; ParsingModule virtual tables should be recreated for each new process.
+For a reliable agent workflow: first look for a reusable recipe with `ListSavedQueries`. Inspect it with `GetSavedQuery`, call `LoadSavedQuery` with overrides, review `preparedSql` and `bindings`, and only then call `ExecuteSavedQuery` with the same arguments. For an ad-hoc workflow, discover a provider, read its help, create one or more virtual tables, list and describe the tables, then execute bounded queries with `LIMIT`. Materialize streaming sources before plans that rescan them. A file-backed `--database` keeps materialized SQLite tables between server runs; input virtual tables should be recreated for each new process.
 
 ## Saved Query library
 

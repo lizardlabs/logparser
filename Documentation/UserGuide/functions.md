@@ -667,7 +667,7 @@ Result: `canonical` and `roundtrip` are `a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11`, 
 
 ### Search a materialized full-text index
 
-FTS5 is useful for repeated word searches over copied log or code text. It is **not** automatically attached to a ParsingModule table. Build an index explicitly, keep source locations beside the text, and refresh the copy when sources change. For a one-off substring search, `LIKE` or `ulp search` may avoid unnecessary indexing.
+FTS5 is useful for repeated word searches over copied log or code text. It is **not** automatically attached to an input table. Build an index explicitly, keep source locations beside the text, and refresh the copy when sources change. For a one-off substring search, `LIKE` or `ulp search` may avoid unnecessary indexing.
 
 | Function / operation | Meaning | Usage |
 | --- | --- | --- |

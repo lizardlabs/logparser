@@ -350,13 +350,13 @@ Confirm displayed URL, bind address, port, HTTPS certificate warning/trust, fire
 
 ## AI Problems
 
-### `AI Chat is not configured for this web server`
+### Built-in chat reports unpublished status
 
-AI is disabled by default. It requires `--web-ai`, a base URL, model, and API-key reference. Restart the web server after changing startup configuration.
+Built-in ULP AI chat is experimental and parked for development/internal testing. Use an external assistant with CLI/MCP and the packaged skills. Configure its model and credentials in the assistant's own client.
 
-### Authentication/provider errors
+### External model/provider errors
 
-Check the key reference under the server account, model access, base URL, network, TLS, timeout, quota, and provider compatibility. ULP expects a Chat Completions-compatible response.
+Check the external client's key, model access, base URL, network, TLS, timeout, quota and provider compatibility. ULP's released MCP server communicates over local STDIO.
 
 ### Generated SQL is wrong
 

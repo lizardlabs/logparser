@@ -82,7 +82,7 @@ The guided source workflow is:
 3. enter the source or use the full-screen file/directory picker;
 4. accept or edit the provider-aware table name;
 5. edit properties in the full-screen TUI editor or retain factory/config defaults;
-6. review the complete `CREATE VIRTUAL TABLE ... USING ParsingModule(...)` SQL;
+6. review the complete `CREATE VIRTUAL TABLE ... USING input(...)` SQL;
 7. edit, copy, run, or cancel.
 
 Provider default configuration is loaded by the provider factory and is not embedded as an `-i.config` path in the generated SQL. This keeps saved SQL portable. Use `--use-factory-defaults` when provider configuration autoloading must be disabled for a run.
@@ -158,7 +158,7 @@ In the web interface:
 - named parameters using `@name`, `:name`, or `$name`;
 - multiple SQL statements and result sets;
 - `GO` and configured script separators where supported;
-- ParsingModule virtual-table declarations;
+- input virtual-table declarations;
 - Query library metadata for sources, parameters, commands, and default output.
 
 The editor does not treat a parameter as an SQL identifier or arbitrary SQL fragment. Values are bound safely.

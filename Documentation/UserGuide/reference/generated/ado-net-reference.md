@@ -2,13 +2,13 @@
 
 # ADO.NET data sources
 
-SQLite and `ParsingModule` remain ULP's default and most complete workflow. Use the explicit `ulp ado` command when a SQL-capable .NET data source should supply rows directly to the same ULP output formats.
+SQLite and `input` remain ULP's default and most complete workflow. Use the explicit `ulp ado` command when a SQL-capable .NET data source should supply rows directly to the same ULP output formats.
 
 ## Supported providers
 
 | Name | Aliases | Use |
 | --- | --- | --- |
-| `SQLite` | `sqlite3` | A SQLite database without creating `ParsingModule` tables |
+| `SQLite` | `sqlite3` | A SQLite database without creating `input` tables |
 | `SqlServer` | `mssql`, `sql-server` | Microsoft SQL Server through the Windows/.NET Framework provider |
 | `OleDb` | `ole-db` | An OLE DB provider installed on the current Windows computer |
 
@@ -42,7 +42,7 @@ ulp ado query --provider OleDb --connection "Provider=..." `
     --also-output JSON=sheet.json --stats
 ```
 
-Provider SQL dialects still apply. SQLite-only compatibility functions and `ParsingModule` are available only on the normal SQLite path. OleDb parameters can be positional even when their SQL uses names, so provide repeated `--param` values in command order.
+Provider SQL dialects still apply. SQLite-only compatibility functions and `input` are available only on the normal SQLite path. OleDb parameters can be positional even when their SQL uses names, so provide repeated `--param` values in command order.
 
 ## Connections and secrets
 

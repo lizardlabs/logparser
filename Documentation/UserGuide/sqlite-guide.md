@@ -1,6 +1,8 @@
 # SQLite Guide for ULP Users
 
-ULP uses SQLite to query provider records. This chapter teaches the SQLite features most useful for log, event, file, and structured-data analysis. Examples assume that ULP has already exposed the source as a table through a CLI source block or a ParsingModule declaration.
+See [SQL shortcuts and the input module](input-shortcuts.md).
+
+ULP uses SQLite to query provider records. This chapter teaches the SQLite features most useful for log, event, file, and structured-data analysis. Examples assume that ULP has already exposed the source as a table through a CLI source block or an input declaration.
 
 ## Contents
 
@@ -36,7 +38,7 @@ Coming from KQL? Use the [KQL-to-ULP query translation tutorial](kql-vs-ulp-sqli
 SQLite is an embedded relational database engine. In ULP it has two roles:
 
 1. it provides the SQL language and query planner;
-2. it hosts ordinary tables, views, temporary objects, and ParsingModule virtual tables.
+2. it hosts ordinary tables, views, temporary objects, and input virtual tables.
 
 A CLI source block creates a virtual table before the query:
 
@@ -49,21 +51,21 @@ The equivalent explicit SQL is:
 
 ```sql
 CREATE VIRTUAL TABLE employees
-USING ParsingModule('samples\data\employees.csv', '-i:CSV');
+USING input('samples\data\employees.csv', '-i:CSV');
 
 SELECT *
 FROM employees
 LIMIT 10;
 ```
 
-ParsingModule sources can be forward-only streams. A simple query reads them once. Materialize a source before joins, windows, correlated subqueries, or another plan that may scan it repeatedly:
+input sources can be forward-only streams. A simple query reads them once. Materialize a source before joins, windows, correlated subqueries, or another plan that may scan it repeatedly:
 
 ```sql
 CREATE TEMP TABLE employees_data AS
 SELECT * FROM employees;
 ```
 
-Temporary tables live for the SQLite connection. A persistent database can retain ordinary tables between runs, while ParsingModule virtual tables should be recreated for a new process/session.
+Temporary tables live for the SQLite connection. A persistent database can retain ordinary tables between runs, while input virtual tables should be recreated for a new process/session.
 
 Inspect the active runtime rather than assuming a system SQLite installation:
 
@@ -473,7 +475,7 @@ LEFT JOIN departments_data AS d
   ON e.department_id = d.department_id;
 ```
 
-Materialize streaming provider tables first. The checked-in `samples/parsingmodule/05-csv-join-and-window.sql` is an executable example.
+Materialize streaming provider tables first. The checked-in `samples/input/05-csv-join-and-window.sql` is an executable example.
 
 ## Subqueries
 
@@ -652,7 +654,7 @@ The installed Query library includes event, file, text, generated-data, system, 
 ULP is not the standalone SQLite command-line program. Keep these distinctions in mind:
 
 - `sqlite3` dot commands are not automatically ULP shell commands. Use the commands listed by `.help` in the ULP SQL/Web Shell.
-- ParsingModule virtual tables represent provider streams and are generally read-only; do not expect `UPDATE`/`DELETE` to modify a source file, event channel, archive, or remote provider.
+- input virtual tables represent provider streams and are generally read-only; do not expect `UPDATE`/`DELETE` to modify a source file, event channel, archive, or remote provider.
 - A streaming virtual table may not support arbitrary rescans; materialize it for multi-pass plans.
 - Optional SQLite modules/functions depend on the library shipped with ULP. Check `--sqlite-info` and `--list-functions` instead of assuming a feature from another SQLite installation.
 - Dynamic extension loading should not be assumed or used as a deployment mechanism. ULP registers its supported extensions deliberately.
@@ -664,7 +666,7 @@ For a persistent SQLite database, use `--database`/`--db` or `ingest`. Back up i
 ## Related Function Reference
 
 - Run `ulp --list-functions` for the current runtime inventory and compatibility status.
-- Use `ulp --help sqlite` for terminal-rendered SQLite/ParsingModule help.
+- Use `ulp --help sqlite` for terminal-rendered SQLite/input help.
 - Use the complete [SQL Function Reference](functions.md) for categorized runtime functions and examples.
 - See [How-To Guide](how-to.md) for task recipes.
 - See [ULP Tutorials](tutorials.md) for progressive examples.

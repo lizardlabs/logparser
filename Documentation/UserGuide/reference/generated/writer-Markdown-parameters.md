@@ -4,7 +4,7 @@
 
 [Format overview](writer-Markdown.md) · [All parameters](writer-Markdown-parameters.md) · [Defaults](writer-Markdown-defaults.md) · [User guide](../../inputs-and-outputs.md)
 
-These paths apply beneath `--output.` on the command line. Inside ParsingModule input options, use `-Path:Value`. Inherited means the option is supplied by shared configuration, not that it needs an extra path prefix. Configuration groups are not result columns.
+These paths apply beneath `--output.` on the command line. Inside input input options, use `-Path:Value`. Inherited means the option is supplied by shared configuration, not that it needs an extra path prefix. Configuration groups are not result columns.
 
 | Full path | Name | Type | Default | Inherited | Description | Configuration reference |
 | --- | --- | --- | --- | --- | --- | --- |

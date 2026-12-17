@@ -130,6 +130,35 @@
       "name": "DotNetAssembly",
       "description": "Static PE and CLR metadata for managed .NET DLL and EXE files",
       "reference": "provider-DotNetAssembly.md"
+    },
+    {
+      "name": "System",
+      "display_name": "System",
+      "description": "Local system snapshots selected by View",
+      "aliases": [],
+      "group": "File System and Operating System",
+      "group_id": "system",
+      "group_order": 50,
+      "extensions": [],
+      "source_types": [
+        "local selectors"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "capabilities": [
+        "snapshot",
+        "read-only",
+        "inventory"
+      ],
+      "dependencies": [
+        ".NET Framework 4.8.1 host",
+        "Ulp.Providers.Windows"
+      ],
+      "support_status": "LimitedTesting",
+      "support_evidence": "Automated Windows fixtures; limited real-world/platform coverage.",
+      "available": true,
+      "reference": "provider-System.md"
     }
   ]
 }
